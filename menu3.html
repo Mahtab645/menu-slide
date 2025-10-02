@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overlay Menu with Hover Slide Animations</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+  <!-- AOS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"/>
+
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box;}
+    body {font-family: "Roboto", sans-serif !important; background:#fff; color:#000;}
+
+    /* Toggle button */
+    .menu-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      font-size: 30px;
+      cursor: pointer;
+      z-index: 1002;
+    }
+	
+    nav { width: 100%; }
+
+    .menu-toggle i {
+      transition: opacity 0.3s ease;
+      color:#000;
+    }
+    .menu-toggle .fa-xmark { display: none; color:#fff; }
+    .menu-toggle.open .fa-bars-staggered { display: none; }
+    .menu-toggle.open .fa-xmark { display: inline; }
+
+    /* Overlay */
+    .overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(17,17,17,0);
+      display: flex;
+      align-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-100%);
+      transition: transform 0.35s ease, opacity 0.35s ease;
+      z-index: 1001;
+      padding: 0 50px !important;
+    }
+    .overlay.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      animation: overlayFade 0.6s forwards;
+    }
+
+    @keyframes overlayFade {
+      from { background: #1d1d1d; }
+      to { background: #1d1d1d; }
+    }
+
+    /* Menu items */
+    .overlay ul {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px 50px;
+      list-style: none;
+    }
+    .overlay ul li {
+      text-align: left;
+      position: relative;
+    }
+    .overlay ul li a span { font-size: 16px; }
+    .overlay ul li a {
+      display: flex;
+      gap: 20px;
+      font-size: 30px;
+      font-weight: 400;
+      text-decoration: none;
+      color: #fff;
+      line-height: 42px;
+      position: relative;
+      z-index: 11;
+      opacity: 0; /* hidden until animated */
+    }
+
+    /* Hover image slide-up effect */
+    .overlay ul li .hover-image {
+  width: 200px;
+  height: 150px;              /* fixed height */
+  margin-top: 15px;
+  background-size: cover;
+  background-position: center;
+  position: absolute;
+  left: 90px;
+  top: -67px;
+  opacity: 0;
+  transform: translateY(40px); /* start lower */
+  transition: opacity 1s ease, transform 1s ease;
+  pointer-events: none;        /* avoid accidental blocking of links */
+}
+
+.overlay ul li:hover .hover-image {
+  opacity: 1;
+  transform: translateY(0);    /* slide upward */
+}
+  </style>
+</head>
+<body>
+
+  <!-- Toggle Button -->
+  <div class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+    <i class="fa-solid fa-bars-staggered"></i>
+    <i class="fa-solid fa-xmark"></i>
+  </div>
+
+  <!-- Overlay Menu -->
+  <div id="overlay" class="overlay">
+    <nav>
+      <ul>
+        <li>
+          <a href="#"><span>01</span> New Horizon International School, Rodas</a>
+          <div class="hover-image" style="background-image: url('https://www.newhorizonschools.org/storage/uploads/s7/2025/09/OArbKTf1ktYlkL0KAgbRPgdwZp7xChq9c0tYdOA7.jpg');"></div>
+        </li>
+        <li>
+          <a href="#"><span>02</span> New Horizon Public School, Airoli</a>
+          <div class="hover-image" style="background-image: url('https://www.newhorizonschools.org/storage/uploads/s6/2025/08/1oWjpQlkbk9CxAQiLldgcB4SpEFtwFyhWedFWsZH.jpg');"></div>
+        </li>
+        <li>
+          <a href="#"><span>03</span> New Horizon Public School, New Panvel</a>
+          <div class="hover-image" style="background-image: url('https://www.newhorizonschools.org/storage/uploads/s8/2025/09/1fdAoxH9vvC1nukwEYqYGn7PwlENuAqxIP0TZNWx.jpg');"></div>
+        </li>
+        <li>
+          <a href="#"><span>04</span> New Horizon Scholars School, Airoli</a>
+          <div class="hover-image" style="background-image: url('https://www.newhorizonschools.org/storage/uploads/s5/2025/08/ye5N9uMhWsKryFa9OsmV18CkLqzDy90xgxq7XUUi.jpg');"></div>
+        </li>
+        <li>
+          <a href="#"><span>05</span> New Horizon Scholar School, Kolshet</a>
+          <div class="hover-image" style="background-image: url('https://www.newhorizonschools.org/storage/uploads/s4/2025/09/8Sx76yToVV54h4OISu7DBSS0jdYu2xA11hyZnK9D.jpg');"></div>
+        </li>
+        <li>
+          <a href="#"><span>06</span> New Horizon Scholars School, Kavesar</a>
+          <div class="hover-image" style="background-image: url('https://www.newhorizonschools.org/storage/uploads/2025/07/erwiiqf2HoXtZoS39uageNKNsChEr0SWodaTrARK.jpg');"></div>
+        </li>
+        <li>
+          <a href="#"><span>07</span> New Horizon Scholars School, Vasant Lawns</a>
+          <div class="hover-image" style="background-image: url('https://www.newhorizonschools.org/storage/uploads/s3/2025/09/vRxyME6FWIOazGm5qEMZ8kCpg0w8bIRs8L4ZXeBa.jpg');"></div>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      const overlay = document.getElementById('overlay');
+      const toggleBtn = document.getElementById('menuToggle');
+      overlay.classList.toggle('open');
+      toggleBtn.classList.toggle('open');
+
+      const items = document.querySelectorAll('#overlay ul li a');
+
+      if (overlay.classList.contains('open')) {
+        items.forEach((item, index) => {
+          // reset old animations
+          item.classList.remove('animate__animated', 'animate__fadeInUp');
+          item.style.opacity = "0"; 
+          void item.offsetWidth; // reflow trick to restart animation
+
+          // all items from bottom
+          item.classList.add('animate__animated', 'animate__fadeInUp');
+          item.style.animationDelay = `${0.3 * index}s`;
+          item.style.opacity = "1";
+        });
+      } else {
+        // hide when closing
+        items.forEach(item => {
+          item.style.opacity = "0";
+        });
+      }
+    }
+
+    // Initialize AOS (optional for scroll animations)
+    AOS.init({
+      duration: 800,
+      once: true
+    });
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+</body>
+</html>
